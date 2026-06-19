@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NewsGuessr</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <header class="header">
+    <div class="logo"><span class="logo-globe">🌍</span> NewsGuessr</div>
+    <div class="header-center">
+      <div class="step-dots" id="step-dots"></div>
+      <span class="round-indicator" id="round-indicator">1 / 6</span>
+    </div>
+    <div class="header-right">
+      <button class="mode-btn" id="mode-btn" onclick="toggleMode()">Daily</button>
+      <div class="score-pill" id="score-pill">0 <span>pts</span></div>
+    </div>
+  </header>
+
+  <div id="game-view">
+    <div class="card" id="article-card"></div>
+
+    <p class="masthead-divider">Map</p>
+
+    <div class="map-wrap">
+      <div class="map-bar">
+        <span id="map-status">Click to select · Scroll to zoom · Drag to pan</span>
+        <span id="result-label"></span>
+      </div>
+      <div style="position:relative">
+        <svg id="map-svg" viewBox="0 0 700 340"></svg>
+        <div class="map-tooltip" id="map-tooltip"></div>
+        <div class="zoom-controls">
+          <button class="zoom-btn" onclick="mapZoomIn()"  title="Zoom in">+</button>
+          <button class="zoom-btn reset" onclick="mapZoomReset()" title="Reset zoom">⊙</button>
+          <button class="zoom-btn" onclick="mapZoomOut()" title="Zoom out">−</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="hint-btn" id="hint-btn" onclick="revealHint()">
+        💡 Hint <span class="hint-cost">−500 pts</span>
+      </button>
+      <div class="action-right">
+        <button class="btn-submit" id="submit-btn" onclick="submitGuess()" disabled>Submit Guess</button>
+        <button class="btn-next"   id="next-btn"   onclick="nextPuzzle()"  style="display:none">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="done-view" style="display:none"></div>
+
+</div>
+<script src="d3.min.js"></script>
+<script src="geodata.js"></script>
+<script src="puzzles.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
